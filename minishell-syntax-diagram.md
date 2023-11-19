@@ -20,10 +20,10 @@ pipeline ::= simple_command ( '|' simple_command )*
 ```
 
 # simple_command
-<img width="496" alt="image" src="https://github.com/Wolframike/minishell/assets/145457464/32928d3e-9674-499d-9cf0-a58406353244">
+<img width="454" alt="image" src="https://github.com/Wolframike/minishell/assets/145457464/73f0cf8e-ed6f-48b9-9315-c9cca104a01e">
 
 ```
-simple_command ::= (io_redirect?) + ( 'WORD' cmd_suffix? )?
+simple_command ::= (io_file?) + ( 'WORD' cmd_suffix? )?
 ```
 
 # cmd_suffix
@@ -40,7 +40,9 @@ cmd_suffix ::= ( io_file | 'WORD' )+
 io_file  ::= ( '<' | '>' | '>>' | '<<') 'WORD'
 ```
 
-
+## References
+* https://www.bottlecaps.de/rr/ui
+* https://github.com/harsssh/minishell/wiki/Railroad-Diagram
 
 
 
