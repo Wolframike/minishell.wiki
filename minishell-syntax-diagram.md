@@ -13,10 +13,10 @@ and_or ::= pipeline ( ( 'AND_IF' | 'OR_IF' ) pipeline )*
 ```
 
 # pipeline
-<img width="300" alt="image" src="https://github.com/Wolframike/minishell/assets/145457464/f96d0e90-6501-49c5-9a6d-3effb44a88d9">
+<img width="355" alt="image" src="https://github.com/Wolframike/minishell/assets/145457464/ae978e8a-04e7-4e89-a308-d5f9a4339b23">
 
 ```
-pipeline ::= ( simple_command | subshell ) ( '|' ( simple_command | subshell ) )*
+pipeline ::= ( simple_command | subshell io_file? ) ( '|' ( simple_command | subshell io_file? ) )*
 ```
 
 # subshell
