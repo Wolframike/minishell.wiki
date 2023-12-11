@@ -1,5 +1,6 @@
 # まえがき
 * 要件に明記されているケースを必ず先に試すこと　
+* 要件を満たしており、クラッシュせず、下記のテストで正しい挙動が確認できなかった場合OKとすること
 * ctrl+v + tabで\tを入力可能
 # echo
 ```bash
@@ -12,6 +13,12 @@ echo -n -n -n -n -n aaa #aaa%
 ```bash
 aaa
 exit #127でexit
+```
+```bash
+exit a b #numeric argument required, exitする
+```
+```bash
+exit 1 a #too many arguments, exitしない
 ```
 ```bash
 exit | exit #exitしない
