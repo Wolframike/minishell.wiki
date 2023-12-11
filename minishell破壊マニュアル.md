@@ -1,0 +1,164 @@
+# まえがき
+* 要件に明記されているケースを必ず先に試すこと　
+* ctrl+v + tabで\tを入力可能
+# echo
+```bash
+echo - aaa #- aaa
+echo -nnnnnn aaa #aaa%
+echo -nnnna aaa #-nnnna aaa
+echo -n -n -n -n -n aaa #aaa%
+```
+# exit
+```bash
+aaa
+exit #127でexit
+```
+```bash
+exit | exit #exitしない
+```
+```bash
+exit "      42     " #42でexit
+```
+# Return value of a process
+```bash
+aaa
+ls | echo $? #0
+```
+# Signals
+```bash
+#ctrl+c
+echo $? #1
+```
+```bash
+./minishell
+./minishell
+#ctrl+c連打
+```
+```bash
+top
+#ctrl+\
+```
+# Double/Single Quotes
+```bash
+l"s" #有効
+"l"s #有効
+```
+# env
+```bash
+export aaa
+env #aaaは出力されない
+```
+# export
+```bash
+export #ascii順で、declare -x key="value"もしくはdeclare -x keyの羅列が出力される
+```
+```bash
+export $aaa $bbb $ccc
+#declareが出力される
+```
+```bash
+export a=" touch a b c d e "
+$a
+```
+```bash
+export a=" export b=c d=e" f=g
+$a
+```
+# unset
+```bash
+unset PATH
+env
+```
+```bash
+unset PATH
+ls #No such file or directory
+```
+```bash
+unset TERM
+clear #TERM environment variable not set
+```
+# cd
+```bash
+#zsh/bash
+mkdir dne
+cd dne
+rm -rf ../dne
+#minishell起動
+cd . #error retrieving current directory
+cd .. #有効
+```
+```bash
+#zsh/bash
+mkdir noperm
+chmod -x ../noperm
+rm -rf ../noperm
+#minishell起動
+cd . #error retrieving current directory
+cd .. #有効
+```
+# pwd
+```bash
+mkdir dne
+cd dne
+rm -rf ../dne
+pwd #有効
+```
+```bash
+mkdir dne
+cd dne
+chmod -x ../dne
+pwd #有効
+```
+```bash
+#cdの2ケースと同じ条件を作る
+pwd #error retrieving current directory
+```
+# Relative path
+```bash
+mkdir dir
+./dir #is a directory
+```
+# Environment path
+```bash
+#コマンドど同名の実行ファイルをカレントディレクトリに作成(lsなど)
+export PATH=$PWD:$PATH
+ls #作成した方のlsが実行される
+```
+# Redirection
+```bash
+> a #aが作成される
+```
+```bash
+echo > outfile aaa
+cat outfile #aaa
+```
+```bash
+echo aaa > outfile1 > outfile2 > outfile3
+cat outfile1 #有効
+cat outfile2 #有効
+cat outfile3 #aaa
+```
+# Pipes
+```bash
+echo aaa > outfile | cat -e #出力なし
+cat outfile #aaa
+```
+```bash
+ls | ls | aaa
+echo $? #127
+aaa | ls | ls
+echo $? #0
+```
+# Environment variables
+```bash
+export PS1="minishell$ "
+bash #プロンプトが書き換わっている
+```
+
+# あとがき
+```bash
+while [ 1 ]
+do
+kill -s SIGINT <pid>
+done
+```
