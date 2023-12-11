@@ -17,7 +17,13 @@ exit #127でexit
 exit | exit #exitしない
 ```
 ```bash
+exit -1 #有効
+```
+```bash
 exit "      42     " #42でexit
+```
+```bash
+exit <LONG_MAX + 1> #numeric argument required
 ```
 # Return value of a process
 ```bash
