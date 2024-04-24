@@ -1,7 +1,14 @@
 # まえがき
-* 要件に明記されているケースを必ず先に試すこと　
-* 要件を満たしており、クラッシュしないのなら、下記のテストで正しい挙動が確認できなかった場合でもOKとすること
-* ctrl+v + tabで\tを入力可能
+* 要件に明記されているケースも必ず試すこと
+* 要件を満たしており、クラッシュしないのなら、下記のテストで正しい挙動が確認できなかった場合でもディフェンス次第でOKとすること
+* ctrl+v + tabで\tを入力可能、チェックすること
+* leaksコマンドを頻繁に打つこと
+* fdの閉め忘れをチェックすること
+```c
+int fd = dup2(1);
+printf("%d", fd);
+close(fd);
+```
 # echo
 ```bash
 echo - aaa #- aaa
@@ -16,6 +23,12 @@ exit #127でexit
 ```
 ```bash
 exit a b #numeric argument required, exitする
+```
+```bash
+exit + #numeric argument required
+```
+```bash
+exit - #numeric argument required
 ```
 ```bash
 exit 1 a #too many arguments, exitしない
@@ -150,6 +163,14 @@ echo aaa > outfile1 > outfile2 > outfile3
 cat outfile1 #有効
 cat outfile2 #有効
 cat outfile3 #aaa
+```
+```bash
+cat << "
+cat << EOF" #シングルクオーテーションでも同様のチェック
+```
+```bash
+cat <<
+#ctrl+c
 ```
 # Pipes
 ```bash
