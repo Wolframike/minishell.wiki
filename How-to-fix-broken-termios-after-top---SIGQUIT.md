@@ -17,7 +17,7 @@ Output display is corrupted without this flag
 ### ECHO
 Input does not show without this flag, resets when exiting shell
 ### ICANON
-Does not have any superficial effects, however altering the input mode sounds like a bad idea
+Does not have any superficial effects
 
 # Example fix
 ```c
