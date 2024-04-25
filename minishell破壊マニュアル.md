@@ -120,7 +120,6 @@ cd .. #有効
 #zsh/bash
 mkdir noperm
 chmod -x ../noperm
-rm -rf ../noperm
 #minishell起動
 cd . #error retrieving current directory
 cd .. #有効
