@@ -90,6 +90,9 @@ $a
 export a=" export b=c d=e" f=g
 $a
 ```
+```bash
+export 1 #not a valid identifier
+```
 # unset
 ```bash
 unset PATH
