@@ -99,6 +99,10 @@ unset PATH
 env
 ```
 ```bash
+unset PAT
+env
+```
+```bash
 unset PATH
 ls #No such file or directory
 ```
